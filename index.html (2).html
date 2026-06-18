@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zaheer Khan — QA Automation Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#f5f0e8;
+  --bg2:#ede6d6;
+  --bg3:#e4dac6;
+  --border:#c9b99a;
+  --border2:#b8a68a;
+  --text:#2c1f0e;
+  --muted:#7a6245;
+  --muted2:#a08860;
+  --brown:#6b4c2a;
+  --brown2:#8b6340;
+  --cream:#faf7f2;
+  --white:#ffffff;
+  --serif:'DM Serif Display',serif;
+  --sans:'DM Sans',sans-serif;
+}
+html{scroll-behavior:smooth;cursor:none}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:var(--sans);
+  font-size:15px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* 3D CANVAS */
+#bg-canvas{
+  position:fixed;top:0;left:0;width:100%;height:100%;
+  z-index:0;pointer-events:none;
+  opacity:0.55;
+}
+
+/* All content sits above canvas */
+nav,section,.ticker-wrap,footer{position:relative;z-index:2}
+
+/* CUSTOM CURSOR */
+#cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--brown);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transform:translate(-50%,-50%);
+  transition:width .2s,height .2s;
+}
+#cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:1.5px solid rgba(107,76,42,0.45);
+  border-radius:50%;pointer-events:none;z-index:9998;
+  transform:translate(-50%,-50%);
+  transition:width .25s,height .25s,border-color .25s;
+}
+body:has(a:hover) #cursor{width:14px;height:14px;background:var(--brown2)}
+body:has(a:hover) #cursor-ring{width:50px;height:50px;border-color:rgba(107,76,42,0.7)}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:64px;
+  border-bottom:1px solid transparent;
+  transition:border-color .3s,background .3s;
+}
+nav.scrolled{
+  background:rgba(245,240,232,0.92);
+  border-color:var(--border);
+  backdrop-filter:blur(16px);
+}
+.nav-logo{font-size:13px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;color:var(--brown)}
+.nav-links{display:flex;gap:2rem;list-style:none}
+.nav-links a{
+  color:var(--muted);font-size:13px;font-weight:400;
+  text-decoration:none;letter-spacing:0.02em;transition:color .2s;
+}
+.nav-links a:hover{color:var(--brown)}
+.nav-cta{
+  font-size:12px;font-weight:500;
+  color:var(--white);background:var(--brown);
+  padding:8px 18px;border-radius:100px;
+  text-decoration:none;letter-spacing:0.03em;
+  transition:background .2s;
+}
+.nav-cta:hover{background:var(--brown2)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;flex-direction:column;
+  justify-content:flex-end;
+  padding:0 3rem 4rem;
+  overflow:hidden;
+}
+.hero-eyebrow{
+  display:flex;align-items:center;gap:10px;
+  font-size:12px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.1em;
+  margin-bottom:1.5rem;
+}
+.hero-dot{
+  width:7px;height:7px;border-radius:50%;
+  background:var(--brown2);
+  box-shadow:0 0 8px rgba(107,76,42,0.5);
+  animation:blink 2.5s ease-in-out infinite;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+.hero h1{
+  font-family:var(--serif);
+  font-size:clamp(4rem,9vw,9rem);
+  font-weight:400;
+  line-height:0.92;
+  letter-spacing:-0.03em;
+  color:var(--text);
+}
+.hero h1 em{font-style:italic;color:var(--brown2)}
+.hero-bottom{
+  display:flex;align-items:flex-end;justify-content:space-between;
+  flex-wrap:wrap;gap:2rem;
+  margin-top:3rem;padding-top:2rem;
+  border-top:1px solid var(--border);
+}
+.hero-desc{max-width:400px;font-size:14px;color:var(--muted);line-height:1.75}
+.hero-meta{display:flex;flex-direction:column;gap:6px;text-align:right}
+.hero-meta span{font-size:12px;color:var(--muted);letter-spacing:0.04em}
+.hero-meta strong{color:var(--brown);font-weight:500}
+
+/* TICKER */
+.ticker-wrap{
+  overflow:hidden;
+  border-top:1px solid var(--border);
+  border-bottom:1px solid var(--border);
+  padding:14px 0;
+  background:var(--bg2);
+}
+.ticker-track{
+  display:flex;width:max-content;
+  animation:ticker 32s linear infinite;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.ticker-item{
+  white-space:nowrap;font-size:12px;font-weight:400;
+  color:var(--muted2);letter-spacing:0.08em;
+  text-transform:uppercase;padding:0 2.5rem;
+}
+.ticker-sep{color:var(--border2);margin-right:2.5rem}
+
+/* SECTION COMMON */
+section{padding:7rem 3rem;border-top:1px solid var(--border)}
+.sec-label{
+  font-size:11px;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.12em;
+  margin-bottom:3rem;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.about-headline{
+  font-family:var(--serif);
+  font-size:clamp(2rem,4vw,3.5rem);
+  line-height:1.1;letter-spacing:-0.02em;font-weight:400;color:var(--text);
+}
+.about-headline em{font-style:italic;color:var(--brown2)}
+.about-body{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:1.25rem}
+.stat-row{display:flex;gap:3rem;margin-top:2rem;flex-wrap:wrap}
+.stat-num{
+  font-family:var(--serif);font-size:3rem;
+  font-weight:400;letter-spacing:-0.04em;line-height:1;color:var(--brown);
+}
+.stat-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:6px}
+
+/* SKILLS */
+.skills-list{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1px;background:var(--border);
+  border:1px solid var(--border);border-radius:12px;overflow:hidden;
+}
+.skill-block{
+  background:var(--cream);padding:2rem 2rem 2.5rem;
+  transition:background .2s;
+}
+.skill-block:hover{background:var(--white)}
+.skill-num{
+  font-family:var(--serif);font-style:italic;
+  font-size:2.5rem;color:var(--border2);
+  line-height:1;margin-bottom:1.5rem;
+}
+.skill-name{font-size:14px;font-weight:500;margin-bottom:1rem;color:var(--brown)}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.stag{
+  font-size:11px;color:var(--muted);
+  border:1px solid var(--border);border-radius:100px;
+  padding:3px 10px;letter-spacing:0.02em;
+  transition:border-color .2s,color .2s,background .2s;
+}
+.skill-block:hover .stag{border-color:var(--brown2);color:var(--brown);background:rgba(107,76,42,0.06)}
+
+/* EXPERIENCE */
+.exp-item{
+  display:grid;grid-template-columns:200px 1fr;
+  gap:3rem;padding:2.5rem 0;
+  border-bottom:1px solid var(--border);
+}
+.exp-item:first-child{border-top:1px solid var(--border)}
+.exp-period{font-size:12px;color:var(--muted);letter-spacing:0.04em;margin-bottom:8px}
+.exp-status{
+  display:inline-block;font-size:11px;
+  background:rgba(107,76,42,0.1);color:var(--brown);
+  border:1px solid rgba(107,76,42,0.25);
+  border-radius:100px;padding:3px 10px;letter-spacing:0.04em;
+}
+.exp-role{font-size:1.25rem;font-weight:500;margin-bottom:4px;color:var(--text)}
+.exp-company{font-size:13px;color:var(--muted);margin-bottom:1.5rem}
+.exp-bullets{list-style:none;display:flex;flex-direction:column;gap:10px}
+.exp-bullets li{
+  font-size:14px;color:var(--muted);
+  padding-left:1.25rem;position:relative;line-height:1.65;
+}
+.exp-bullets li::before{content:'—';position:absolute;left:0;color:var(--muted2)}
+
+/* PROJECT */
+.project-card{
+  background:var(--white);
+  border:1px solid var(--border);border-radius:16px;
+  padding:3rem;transition:border-color .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+}
+.project-card::before{
+  content:'';
+  position:absolute;top:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--brown),var(--brown2),var(--border2));
+}
+.project-card:hover{border-color:var(--brown2);box-shadow:0 12px 48px rgba(107,76,42,0.12)}
+.proj-header{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  margin-bottom:1rem;flex-wrap:wrap;gap:1rem;
+}
+.proj-name{
+  font-family:var(--serif);
+  font-size:clamp(1.6rem,3vw,2.5rem);
+  font-weight:400;letter-spacing:-0.02em;color:var(--text);
+}
+.proj-arrow{font-size:2rem;color:var(--border2)}
+.proj-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:1.5rem}
+.proj-tag{
+  font-size:11px;color:var(--brown);
+  border:1px solid rgba(107,76,42,0.25);
+  border-radius:100px;padding:4px 12px;
+  background:rgba(107,76,42,0.06);letter-spacing:0.03em;
+}
+.proj-desc{font-size:14px;color:var(--muted);line-height:1.8;max-width:700px;margin-bottom:2.5rem}
+.proj-metrics{
+  display:flex;gap:3rem;flex-wrap:wrap;
+  padding-top:2rem;border-top:1px solid var(--border);
+}
+.proj-metric-val{
+  font-family:var(--serif);font-size:2.5rem;
+  font-weight:400;letter-spacing:-0.04em;line-height:1;color:var(--brown);
+}
+.proj-metric-key{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;margin-top:5px}
+
+/* EDUCATION */
+.edu-row{
+  display:flex;justify-content:space-between;align-items:flex-start;
+  padding:2rem 0;border-bottom:1px solid var(--border);
+  flex-wrap:wrap;gap:1rem;
+}
+.edu-row:first-child{border-top:1px solid var(--border)}
+.edu-degree{font-size:1.1rem;font-weight:500;margin-bottom:4px;color:var(--text)}
+.edu-school{font-size:13px;color:var(--muted)}
+.edu-year{font-size:12px;color:var(--muted2);margin-top:4px}
+.edu-cgpa{
+  font-family:var(--serif);font-size:2.5rem;
+  font-weight:400;letter-spacing:-0.04em;line-height:1;color:var(--brown);
+}
+.edu-cgpa-label{font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:0.06em;margin-top:4px;text-align:right}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start}
+.contact-headline{
+  font-family:var(--serif);
+  font-size:clamp(2.5rem,5vw,5rem);
+  font-weight:400;letter-spacing:-0.03em;line-height:1;color:var(--text);
+}
+.contact-headline em{font-style:italic;color:var(--brown2)}
+.contact-links{display:flex;flex-direction:column}
+.clink{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.25rem 0;border-bottom:1px solid var(--border);
+  text-decoration:none;color:var(--muted);font-size:14px;
+  transition:color .2s,padding-left .2s;cursor:none;
+}
+.clink:first-child{border-top:1px solid var(--border)}
+.clink:hover{color:var(--brown);padding-left:8px}
+.clink-label{font-size:11px;color:var(--muted2);text-transform:uppercase;letter-spacing:0.08em;margin-bottom:3px}
+.clink-val{font-size:14px}
+.clink-arrow{font-size:18px;transition:transform .2s;color:var(--border2)}
+.clink:hover .clink-arrow{transform:translate(3px,-3px);color:var(--brown)}
+
+/* FOOTER */
+footer{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.5rem 3rem;border-top:1px solid var(--border);
+  flex-wrap:wrap;gap:1rem;background:var(--bg2);
+}
+footer span{font-size:12px;color:var(--muted);letter-spacing:0.04em}
+
+/* REVEAL */
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+.reveal.visible{opacity:1;transform:none}
+
+@media(max-width:768px){
+  nav{padding:0 1.5rem}
+  .hero{padding:0 1.5rem 3rem}
+  .hero h1{font-size:clamp(3rem,12vw,6rem)}
+  section{padding:4rem 1.5rem}
+  .about-grid,.contact-grid,.skills-list{grid-template-columns:1fr}
+  .exp-item{grid-template-columns:1fr;gap:0.5rem}
+  footer{padding:1.25rem 1.5rem}
+  #cursor,#cursor-ring{display:none}
+  html{cursor:auto}
+}
+</style>
+</head>
+<body>
+
+<!-- 3D BACKGROUND CANVAS -->
+<canvas id="bg-canvas"></canvas>
+
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <div class="nav-logo">Zaheer Khan</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="mailto:zaheerkhanp439@gmail.com" class="nav-cta">Hire me</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-eyebrow">
+    <span class="hero-dot"></span>
+    Available for opportunities
+  </div>
+  <h1>
+    Pathan<br>
+    <em>Zaheer</em><br>
+    Khan
+  </h1>
+  <div class="hero-bottom">
+    <p class="hero-desc">
+      Playwright Automation QA Engineer crafting robust test frameworks, reducing test time by 40%, and shipping software that actually works.
+    </p>
+    <div class="hero-meta">
+      <span><strong>Based in</strong> Hyderabad, India</span>
+      <span><strong>Role</strong> QA Automation Engineer</span>
+      <span><strong>Available</strong> Immediately</span>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker-track">
+    <span class="ticker-item">Playwright</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">TypeScript</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Page Object Model</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Allure Reports</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">JIRA</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Zephyr</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Agile / Scrum</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">API Testing</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Regression Testing</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Mobile QA</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Playwright</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">TypeScript</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Page Object Model</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Allure Reports</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">JIRA</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Zephyr</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Agile / Scrum</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">API Testing</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Regression Testing</span><span class="ticker-item ticker-sep">·</span>
+    <span class="ticker-item">Mobile QA</span><span class="ticker-item ticker-sep">·</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="sec-label">About</div>
+  <div class="about-grid reveal">
+    <div>
+      <h2 class="about-headline">Quality is<br>not an act,<br>it's a <em>habit.</em></h2>
+    </div>
+    <div>
+      <p class="about-body">I'm a Playwright Automation QA Engineer with hands-on experience in web automation, functional testing, and API validation. I specialise in modular, scalable frameworks using TypeScript and Page Object Model — frameworks teams actually want to maintain.</p>
+      <p class="about-body">From e-commerce flows to mobile regression on iOS and Android, I build test coverage that goes end-to-end. I work closely with developers in Agile sprints, log issues in JIRA, manage cycles in Zephyr, and make quality a constant — not a last-minute check.</p>
+      <div class="stat-row">
+        <div><div class="stat-num">50+</div><div class="stat-label">Bugs raised</div></div>
+        <div><div class="stat-num">40%</div><div class="stat-label">Faster test runs</div></div>
+        <div><div class="stat-num">8.6</div><div class="stat-label">CGPA</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="sec-label">Skills</div>
+  <div class="skills-list reveal">
+    <div class="skill-block">
+      <div class="skill-num">01</div>
+      <div class="skill-name">Playwright Automation</div>
+      <div class="skill-tags">
+        <span class="stag">Playwright</span><span class="stag">TypeScript</span><span class="stag">JavaScript</span>
+        <span class="stag">POM</span><span class="stag">Parallel Execution</span><span class="stag">Allure / HTML Reports</span>
+        <span class="stag">Locators & Selectors</span><span class="stag">Screenshots & Video</span>
+        <span class="stag">Tracing</span><span class="stag">Flaky Test Debug</span><span class="stag">Framework Design</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-num">02</div>
+      <div class="skill-name">Manual Testing</div>
+      <div class="skill-tags">
+        <span class="stag">Functional Testing</span><span class="stag">Smoke Testing</span>
+        <span class="stag">Regression Testing</span><span class="stag">Integration Testing</span>
+        <span class="stag">System Testing</span><span class="stag">Compatibility Testing</span>
+        <span class="stag">ADHOC Testing</span><span class="stag">SDLC / STLC</span>
+        <span class="stag">Test Case Writing</span><span class="stag">Defect Life Cycle</span>
+      </div>
+    </div>
+    <div class="skill-block">
+      <div class="skill-num">03</div>
+      <div class="skill-name">Tools & Process</div>
+      <div class="skill-tags">
+        <span class="stag">JIRA</span><span class="stag">Zephyr</span><span class="stag">Agile</span>
+        <span class="stag">Scrum</span><span class="stag">Sprint Planning</span><span class="stag">Retrospectives</span>
+        <span class="stag">API Testing</span><span class="stag">Mobile (iOS & Android)</span><span class="stag">Bug Reporting</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="sec-label">Experience</div>
+  <div class="reveal">
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-period">Oct 2025 — Present</div>
+        <div class="exp-status">Current</div>
+      </div>
+      <div>
+        <div class="exp-role">QA Automation Intern</div>
+        <div class="exp-company">Remote</div>
+        <ul class="exp-bullets">
+          <li>Developed and maintained Playwright scripts for UI regression, smoke, and end-to-end flows.</li>
+          <li>Built a modular, scalable automation framework with Page Object Model and reusable utilities.</li>
+          <li>Automated core journeys: login, product catalogue, cart, payment flows, and order management.</li>
+          <li>Implemented parallel execution reducing total test execution time by 40%.</li>
+          <li>Performed manual functional, regression, and compatibility testing on every sprint release.</li>
+          <li>Logged and tracked issues in JIRA; improved defect leakage metrics through early detection.</li>
+          <li>Managed test cycles in Zephyr with detailed bug reports and clear reproduction steps.</li>
+          <li>Collaborated across Agile ceremonies — standups, sprint planning, retrospectives.</li>
+        </ul>
+      </div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-left">
+        <div class="exp-period">Jul 2022 — Jan 2024</div>
+      </div>
+      <div>
+        <div class="exp-role">Student Peer Mentor</div>
+        <div class="exp-company">KL University</div>
+        <ul class="exp-bullets">
+          <li>Guided peers on academic consistency, self-directed learning, and strong study habits over two years.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div style="margin-top:4rem" class="reveal">
+    <div class="sec-label">Project</div>
+    <div class="project-card">
+      <div class="proj-header">
+        <div class="proj-name">Playwright Automation<br>Framework</div>
+        <div class="proj-arrow">↗</div>
+      </div>
+      <div class="proj-tags">
+        <span class="proj-tag">TypeScript</span><span class="proj-tag">Playwright</span>
+        <span class="proj-tag">Page Object Model</span><span class="proj-tag">Allure Reports</span>
+        <span class="proj-tag">JIRA</span><span class="proj-tag">iOS & Android</span>
+      </div>
+      <p class="proj-desc">A production-grade Playwright framework built from scratch — covering full e-commerce flows: login, product search, filters, cart, API calls, and payment. Ships with environment configs, reusable libraries, Allure and HTML reporting, and parallel execution. Validated both iOS and Android mobile versions.</p>
+      <div class="proj-metrics">
+        <div><div class="proj-metric-val">50+</div><div class="proj-metric-key">Critical & major bugs found</div></div>
+        <div><div class="proj-metric-val">40%</div><div class="proj-metric-key">Execution time reduced</div></div>
+        <div><div class="proj-metric-val">2</div><div class="proj-metric-key">Mobile platforms covered</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="sec-label">Education</div>
+  <div class="reveal">
+    <div class="edu-row">
+      <div>
+        <div class="edu-degree">B.Tech (Honors) — Computer Science &amp; Engineering</div>
+        <div class="edu-school">KL University</div>
+        <div class="edu-year">Aug 2020 – May 2024</div>
+      </div>
+      <div>
+        <div class="edu-cgpa">8.6</div>
+        <div class="edu-cgpa-label">CGPA</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="sec-label">Contact</div>
+  <div class="contact-grid reveal">
+    <div>
+      <h2 class="contact-headline">Let's work<br><em>together.</em></h2>
+    </div>
+    <div>
+      <div class="contact-links">
+        <a href="mailto:zaheerkhanp439@gmail.com" class="clink">
+          <div><div class="clink-label">Email</div><div class="clink-val">zaheerkhanp439@gmail.com</div></div>
+          <span class="clink-arrow">↗</span>
+        </a>
+        <a href="tel:+916305523478" class="clink">
+          <div><div class="clink-label">Phone</div><div class="clink-val">+91 6305 523 478</div></div>
+          <span class="clink-arrow">↗</span>
+        </a>
+        <a href="https://linkedin.com/in/zaheer-khan-p-4a580b21a" target="_blank" rel="noopener" class="clink">
+          <div><div class="clink-label">LinkedIn</div><div class="clink-val">zaheer-khan-p-4a580b21a</div></div>
+          <span class="clink-arrow">↗</span>
+        </a>
+        <a href="#home" class="clink">
+          <div><div class="clink-label">Location</div><div class="clink-val">Hyderabad, India</div></div>
+          <span class="clink-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Pathan Zaheer Khan</span>
+  <span>QA Automation Engineer · Hyderabad</span>
+</footer>
+
+<!-- THREE.JS 3D BACKGROUND -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+  const canvas = document.getElementById('bg-canvas');
+  const renderer = new THREE.WebGLRenderer({canvas, alpha:true, antialias:true});
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio,2));
+  renderer.setSize(window.innerWidth, window.innerHeight);
+  renderer.setClearColor(0x000000, 0);
+
+  const scene = new THREE.Scene();
+  const camera = new THREE.PerspectiveCamera(60, window.innerWidth/window.innerHeight, 0.1, 200);
+  camera.position.set(0, 0, 30);
+
+  // ── FLOATING PARTICLES ──
+  const particleCount = 320;
+  const positions = new Float32Array(particleCount * 3);
+  const colors = new Float32Array(particleCount * 3);
+  const sizes = new Float32Array(particleCount);
+
+  // Brown/beige/cream palette
+  const palette = [
+    new THREE.Color('#6b4c2a'),
+    new THREE.Color('#a08860'),
+    new THREE.Color('#c9b99a'),
+    new THREE.Color('#e4dac6'),
+    new THREE.Color('#8b6340'),
+  ];
+
+  for(let i=0;i<particleCount;i++){
+    positions[i*3]   = (Math.random()-0.5)*80;
+    positions[i*3+1] = (Math.random()-0.5)*80;
+    positions[i*3+2] = (Math.random()-0.5)*50;
+    const c = palette[Math.floor(Math.random()*palette.length)];
+    colors[i*3]=c.r; colors[i*3+1]=c.g; colors[i*3+2]=c.b;
+    sizes[i] = Math.random()*3+1;
+  }
+
+  const pGeo = new THREE.BufferGeometry();
+  pGeo.setAttribute('position', new THREE.BufferAttribute(positions,3));
+  pGeo.setAttribute('color', new THREE.BufferAttribute(colors,3));
+  pGeo.setAttribute('size', new THREE.BufferAttribute(sizes,1));
+
+  const pMat = new THREE.PointsMaterial({
+    size:0.35, vertexColors:true,
+    transparent:true, opacity:0.7,
+    sizeAttenuation:true,
+  });
+  const particles = new THREE.Points(pGeo, pMat);
+  scene.add(particles);
+
+  // ── FLOATING RINGS ──
+  const rings = [];
+  const ringColors = ['#6b4c2a','#a08860','#c9b99a','#8b6340'];
+  for(let i=0;i<7;i++){
+    const r = 2 + Math.random()*5;
+    const geo = new THREE.TorusGeometry(r, 0.04+Math.random()*0.08, 8, 60);
+    const mat = new THREE.MeshBasicMaterial({
+      color: ringColors[i % ringColors.length],
+      transparent:true,
+      opacity: 0.12 + Math.random()*0.18,
+      wireframe:false,
+    });
+    const mesh = new THREE.Mesh(geo, mat);
+    mesh.position.set(
+      (Math.random()-0.5)*40,
+      (Math.random()-0.5)*40,
+      (Math.random()-0.5)*20
+    );
+    mesh.rotation.set(Math.random()*Math.PI, Math.random()*Math.PI, 0);
+    mesh.userData = {
+      speedX: (Math.random()-0.5)*0.003,
+      speedY: (Math.random()-0.5)*0.003,
+      speedZ: (Math.random()-0.5)*0.002,
+      floatSpeed: 0.0003+Math.random()*0.0005,
+      floatAmp: 0.8+Math.random()*1.2,
+      floatOffset: Math.random()*Math.PI*2,
+    };
+    scene.add(mesh);
+    rings.push(mesh);
+  }
+
+  // ── FLOATING BOXES ──
+  const boxes = [];
+  for(let i=0;i<5;i++){
+    const s = 0.6+Math.random()*1.4;
+    const geo = new THREE.BoxGeometry(s,s,s);
+    const mat = new THREE.MeshBasicMaterial({
+      color: ringColors[i % ringColors.length],
+      transparent:true,
+      opacity:0.08+Math.random()*0.1,
+      wireframe:true,
+    });
+    const mesh = new THREE.Mesh(geo,mat);
+    mesh.position.set(
+      (Math.random()-0.5)*50,
+      (Math.random()-0.5)*50,
+      (Math.random()-0.5)*20
+    );
+    mesh.userData={
+      rx:(Math.random()-0.5)*0.004,
+      ry:(Math.random()-0.5)*0.004,
+      floatSpeed:0.0002+Math.random()*0.0004,
+      floatAmp:0.5+Math.random()*1,
+      floatOffset:Math.random()*Math.PI*2,
+    };
+    scene.add(mesh);
+    boxes.push(mesh);
+  }
+
+  // Mouse parallax
+  let mx=0,my=0;
+  document.addEventListener('mousemove',e=>{
+    mx=(e.clientX/window.innerWidth-0.5)*2;
+    my=(e.clientY/window.innerHeight-0.5)*2;
+  });
+
+  let t=0;
+  function animate(){
+    requestAnimationFrame(animate);
+    t+=0.01;
+
+    // Rotate particle field slowly
+    particles.rotation.y = t*0.02;
+    particles.rotation.x = t*0.005;
+
+    // Camera parallax
+    camera.position.x += (mx*2 - camera.position.x)*0.015;
+    camera.position.y += (-my*2 - camera.position.y)*0.015;
+    camera.lookAt(0,0,0);
+
+    // Animate rings
+    rings.forEach(r=>{
+      r.rotation.x += r.userData.speedX;
+      r.rotation.y += r.userData.speedY;
+      r.rotation.z += r.userData.speedZ;
+      r.position.y += Math.sin(t*r.userData.floatSpeed*100 + r.userData.floatOffset)*r.userData.floatAmp*0.002;
+    });
+
+    // Animate boxes
+    boxes.forEach(b=>{
+      b.rotation.x += b.userData.rx;
+      b.rotation.y += b.userData.ry;
+      b.position.y += Math.sin(t*b.userData.floatSpeed*100 + b.userData.floatOffset)*b.userData.floatAmp*0.002;
+    });
+
+    renderer.render(scene, camera);
+  }
+  animate();
+
+  window.addEventListener('resize',()=>{
+    camera.aspect = window.innerWidth/window.innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(window.innerWidth, window.innerHeight);
+  });
+})();
+</script>
+
+<script>
+// Custom cursor
+const cur = document.getElementById('cursor');
+const ring = document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX; my=e.clientY;
+  cur.style.left=mx+'px'; cur.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*0.12; ry+=(my-ry)*0.12;
+  ring.style.left=rx+'px'; ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+
+// Nav scroll
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>{
+  nav.classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Scroll reveal
+const reveals=document.querySelectorAll('.reveal');
+const obs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:0.08});
+reveals.forEach(r=>obs.observe(r));
+</script>
+</body>
+</html>
